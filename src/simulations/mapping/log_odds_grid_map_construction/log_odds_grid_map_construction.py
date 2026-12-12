@@ -53,7 +53,7 @@ MOVING_OBSTACLE_START_XY_M = (30.0, -8.0)
 MOVING_OBSTACLE_SPEED_MPS = 0.8
 
 
-def run(mapper_name: str, gif_name: str) -> None:
+def run(mapper_name: str, gif_name: str) -> BinaryGridMapper | LogOddsGridMapper:
     """
     Function to run the scene of binary_grid_map_construction plus one moving obstacle
     mapper_name: "binary" for BinaryGridMapper, "log_odds" for LogOddsGridMapper
@@ -110,11 +110,13 @@ def run(mapper_name: str, gif_name: str) -> None:
     return mapper
 
 
-def main() -> None:
+def main() -> tuple:
     """
     Main process function: the same scene with the binary map, then with the log-odds map.
     The moving obstacle leaves a trail of occupied cells in the binary map, which the
     log-odds map clears when later rays pass through those cells.
+    A cell only goes back to free when a ray passes through it after the obstacle has left,
+    so the part of the trail the vehicle can no longer see (out of range or behind the obstacle) stays.
     Return: The binary and the log-odds mapper objects
     """
 
